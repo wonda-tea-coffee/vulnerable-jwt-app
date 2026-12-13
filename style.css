@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;color:#203349;background:#fdfcf9;font:16px/1.95 system-ui,"Yu Gothic",sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:286px;background:#142939;color:#eef5f7;padding:32px 20px;overflow:auto}
+aside strong{font-size:18px}i{display:inline-grid;place-items:center;background:#ed784e;width:34px;border-radius:9px;margin-right:6px}
+small,h4,footer,#progress{font:bold 12px/1.6 monospace;letter-spacing:.07em}
+small{color:#b5411d}aside small{display:block;color:#8fb5bf;margin:9px 0 36px}
+progress{display:block;width:100%;height:7px;accent-color:#50c6ad}h4,footer{margin-top:38px;color:#a6bdca}
+a{color:#087166;text-decoration:none;font-weight:600;font-size:14px}
+nav a{display:block;color:#d9e4eb;font-weight:500;padding:11px 6px;border-radius:6px}
+em{display:inline-block;width:32px;color:#86aeae;font:14px monospace}
+nav a:hover,.active{background:#284354;color:white}.active em{color:#ffa479}
+main{margin-left:286px}header,.row,.hero,.flow,.controls{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:15px 5%;border-bottom:1px solid #dedfd8;font-size:13px}
+article{margin:auto;width:min(88%,830px);padding:36px 0 100px}
+.hero{border-bottom:2px solid #243b4b;padding-bottom:26px}
+svg{width:155px;flex:none}h1{font: bold clamp(28px,3.3vw,43px)/1.4 serif;margin:10px 0}
+h2{font-size:19px;margin:34px 0 9px}
+.flow,.pass{background:#e7f3ef;padding:20px;border-radius:8px;color:#185c58}
+.flow{justify-content:space-evenly;text-align:center;font-size:14px}
+.panel{background:#f1f1ec;border:1px solid #dadbd6;border-radius:12px;padding:20px;margin:20px 0}
+button,select,input{font:inherit;border:1px solid #cfd6d0;padding:7px 14px;border-radius:6px;background:white;color:inherit;cursor:pointer;font-size:14px}
+.controls{justify-content:start;flex-wrap:wrap}
+.controls button,#finish{background:#116c65;color:white;border:0}
+button:hover{filter:brightness(.9)}
+textarea{display:block;width:100%;resize:vertical;font:inherit;font-size:15px;padding:10px;margin:16px 0;border:1px solid #ccd4d0;border-radius:6px}
+pre{background:#142939;color:#deebee;padding:16px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace;max-height:460px;overflow:auto}
+details{padding:14px 0;border-bottom:1px solid #d6dcd8}
+summary{cursor:pointer;color:#126c64;font-weight:600}
+details[open] summary{margin-bottom:17px}
+.keyword{color:#ff977f}.comment{color:#9eb5cc}.string{color:#99e3b9}
+@media(max-width:850px){aside{position:static;width:auto;padding:14px}main{margin:0}aside small,h4,footer,svg{display:none}nav{display:flex;overflow:auto;white-space:nowrap}#progress{float:right}progress{margin:12px 0}article{width:92%}.flow{gap:4px;padding:12px}.panel{padding:12px}}
