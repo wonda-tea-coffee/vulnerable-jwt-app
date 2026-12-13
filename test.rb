@@ -47,3 +47,16 @@ d = Device.new
 sig = d.sign('a', authenticated: true)
 check('mobile', d.sign('a', authenticated: false) == :denied &&
   d.public_key.verify('SHA256', sig, 'a') && !d.public_key.verify('SHA256', sig, 'b'))
+
+require_relative 'checkout'
+require_relative 'check_practice'
+{
+  session: [[200,503,403,403,403], [1,1,1,1,1]],
+  local: [[200,200,200,200,401], [0,0,0,0,0]],
+  checked: [[200,503,403,403,401], [1,1,1,1,0]]
+}.each do |mode, expected|
+  rows = JSON.parse(Net::HTTP.get(URI("http://127.0.0.1:8787/case/#{mode}")))['rows']
+  check(mode, [rows.map { |r| r['status'] }, rows.map { |r| r['calls'] }] == expected)
+end
+check('read cannot checkout', Checkout.decide('local', 10, Crypto.issue(Lab::BASE, Lab::PRIVATE)).first == 403)
+check('reference policy', check_policy(->(op, local, &lookup) { op == :history ? local : lookup.call }))

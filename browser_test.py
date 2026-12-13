@@ -11,7 +11,17 @@ with sync_playwright() as pw:
     page.goto("http://127.0.0.1:8787/")
     for n in range(8):
         page.locator("nav a").nth(n).click()
+        expect(page.locator("nav .active")).to_have_attribute("href", f"#{n+1}")
         assert not page.locator("details[open]").count()
+        if n in (1, 5):
+            page.select_option("#guess", "403")
+            for i in range(2):
+                page.click("#steps button")
+                expect(page.locator("#steps table")).to_have_count(i+1)
+            codes = page.locator("#steps tbody tr:nth-child(4) td:nth-child(3)").all_text_contents()
+            assert codes == (["403","200"] if n == 1 else ["200","403"])
+            page.locator("#steps summary").first.click()
+            expect(page.locator("#steps pre").first).to_contain_text("9101")
         page.locator("header a").click()
         page.fill("#note", "予想")
         for i in range(2 if n < 7 else 0):
@@ -19,8 +29,11 @@ with sync_playwright() as pw:
             expect(page.locator("#logs pre").first).to_contain_text("HTTP 200")
         page.click("#src summary")
         page.wait_for_selector("#ruby span")
+        if n == 5:
+            page.select_option("#src select", "practice.rb")
+            expect(page.locator("#ruby")).to_contain_text("def authorize")
         page.click("#solution summary")
-        assert page.locator("#solution pre").count() == 2
+        assert page.locator("#solution pre").count() == (4 if n in (1,5) else 3)
         page.click("#finish")
         page.reload()
         assert page.input_value("#note") == "予想"

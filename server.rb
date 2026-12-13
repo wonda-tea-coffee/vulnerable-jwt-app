@@ -1,5 +1,6 @@
 require 'webrick'
 require_relative 'lab'
+require_relative 'checkout'
 
 def listener(port, &handler)
   server = WEBrick::HTTPServer.new(Port: port, BindAddress: port == 8787 ? '0.0.0.0' : '127.0.0.1',
@@ -23,11 +24,13 @@ nodes = [listener(9100) { |req, _| Lab.authority(req.path, req['Authorization'].
     Lab.business(service, req.path, credential)
   end
 end
-files = %w[index.html book.js chapters.js style.css crypto.rb lab.rb server.rb test.rb mobile.rb]
+files = %w[measure.rb story.js checkout.rb practice.rb check_practice.rb index.html book.js chapters.js style.css crypto.rb lab.rb server.rb test.rb mobile.rb]
 nodes << listener(8787) do |req, res|
   name = req.path == '/' ? 'index.html' : req.path.delete_prefix('/')
   if !%w[127.0.0.1 localhost].include?(req.host) || req.request_method != 'GET'
     [403, {}]
+  elsif (match = req.path.match(%r{\A/case/(session|local|checked)\z}))
+    [200, Checkout.replay(match[1])]
   elsif files.include?(name)
     mime = {'.js'=>'text/javascript', '.html'=>'text/html', '.css'=>'text/css'}
     res['Content-Type'] = mime.fetch(File.extname(name), 'text/plain') + '; charset=utf-8'

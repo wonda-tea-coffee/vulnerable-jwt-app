@@ -31,6 +31,10 @@ module Lab
   end
 
   def authority(path, credential)
+    return [200, {token: Checkout.issue}] if path == '/checkout-ticket'
+    if path.start_with?('/member/')
+      return [Checkout.member_status(path.split('/').last.to_i), {sub: 'hana'}]
+    end
     case path
     when '/issue'
       [200, {token: Crypto.issue(BASE, PRIVATE)}]
@@ -43,6 +47,10 @@ module Lab
   end
 
   def business(service, path, bearer)
+    if service == 'orders' && path.start_with?('/checkout/')
+      _, _, policy, time = path.split('/')
+      return Checkout.decide(policy, time.to_i, bearer)
+    end
     mode, state = path.delete_prefix('/').split('/')
     trace = []
     if mode == 'jwt'
